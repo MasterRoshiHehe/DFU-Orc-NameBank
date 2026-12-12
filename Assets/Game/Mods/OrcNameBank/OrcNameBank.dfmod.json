@@ -1,0 +1,17 @@
+{
+    "ModTitle": "Orc Name Bank",
+    "ModVersion": "0.1.0",
+    "ModAuthor": "MasterRoshiHehe",
+    "ContactInfo": "",
+    "DFUnity_Version": "1.1.1",
+    "ModDescription": "Adds an orc name bank. NPCFR records with NameBank 8 (Monster1) get orc names. Requires StreamingAssets/Mods/0Harmony.dll.",
+    "GUID": "6f1c3a52-9d0e-4b7a-8a41-2c5e7b90d3f4",
+    "Files": [
+        "Assets/Game/Mods/OrcNameBank/OrcNameBank.cs",
+        "Assets/Game/Mods/OrcNameBank/OrcNameBank.dfmod.json",
+        "Assets/Game/Mods/OrcNameBank/OrcMale.txt",
+        "Assets/Game/Mods/OrcNameBank/OrcFemale.txt",
+        "Assets/Game/Mods/OrcNameBank/OrcClans.txt",
+        "Assets/Game/Mods/OrcNameBank/OrcTitles.txt"
+    ]
+}

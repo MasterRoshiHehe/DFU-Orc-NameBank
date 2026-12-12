@@ -23,6 +23,10 @@ namespace OrcNameBank
 
         public static string[] Male, Female, Clans, Titles;
 
+        // Optional setting: also give orc names to everyone using the region's default name bank inside Orsinium.
+        public const int OrsiniumRegionIndex = 26;
+        public static bool OrsiniumOrcs = false;
+
         [Invoke(StateManager.StateTypes.Start, 0)]
         public static void Init(InitParams initParams)
         {
@@ -33,6 +37,17 @@ namespace OrcNameBank
             Titles = Load("OrcTitles");
             Debug.LogFormat("[OrcNameBank] Loaded {0} male, {1} female, {2} clan, {3} title entries.",
                 Male.Length, Female.Length, Clans.Length, Titles.Length);
+
+            try
+            {
+                if (mod.HasSettings)
+                    OrsiniumOrcs = mod.GetSettings().GetBool("Orsinium", "OrcNamesForOrsiniumCommoners");
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[OrcNameBank] Could not read settings, option left off: " + ex.Message);
+            }
+            Debug.Log("[OrcNameBank] Orsinium commoners option: " + OrsiniumOrcs);
 
             HarmonyLoader.ApplyPatches();
             mod.IsReady = true;
@@ -78,7 +93,17 @@ namespace OrcNameBank
         // Harmony prefix for NameHelper.FullName(BankTypes type, Genders gender). Returning false skips the original.
         public static bool FullName_Prefix(NameHelper.BankTypes type, Genders gender, ref string __result)
         {
-            if (type != NameHelper.BankTypes.Monster1)
+            bool orcBank = type == NameHelper.BankTypes.Monster1;
+            if (!orcBank && OrcNameBankMain.OrsiniumOrcs)
+            {
+                // Mobile villagers and unmodified static NPCs in Orsinium use the region's default bank.
+                var gps = GameManager.Instance.PlayerGPS;
+                int region = gps.CurrentRegionIndex;
+                orcBank = region == OrcNameBankMain.OrsiniumRegionIndex
+                    && region < DaggerfallConnect.Arena2.MapsFile.RegionRaces.Length
+                    && (int)type == DaggerfallConnect.Arena2.MapsFile.RegionRaces[region];
+            }
+            if (!orcBank)
                 return true;
             if (OrcNameBankMain.Male == null || OrcNameBankMain.Male.Length == 0 || OrcNameBankMain.Female.Length == 0)
                 return true;

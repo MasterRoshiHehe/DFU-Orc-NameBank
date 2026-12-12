@@ -11,3 +11,10 @@ DFU 1.1.1 mod that gives orcs names. Vanilla DFU returns an empty name for name 
 - Source of names: https://en.uesp.net/wiki/Lore:Orc_Names
 
 Build: put the OrcNameBank folder in `Assets/Game/Mods/`, import the .txt files as TextAssets (default), use Mod Builder.
+
+## Optional: Orsinium commoners
+Wandering commoners (mobile villagers) cannot be given a name bank by NPCFR; DFU names them from the region's default bank.
+Enable the mod setting **Orsinium > OrcNamesForOrsiniumCommoners** (Mod Settings in game) and everyone in the Orsinium region
+(region index 26) who uses the region's default bank also gets orc names. Off by default. NPCs with an explicit other bank
+(for example a Dark Elf NPCFR record) are not touched. If the setting does not appear, regenerate `modsettings.json` with
+Daggerfall Tools > Mod Settings in Unity (untested hand-written file).

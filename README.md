@@ -14,7 +14,9 @@ Build: put the OrcNameBank folder in `Assets/Game/Mods/`, import the .txt files 
 
 ## Optional: Orsinium commoners
 Wandering commoners (mobile villagers) cannot be given a name bank by NPCFR; DFU names them from the region's default bank.
-Enable the mod setting **Orsinium > OrcNamesForOrsiniumCommoners** (Mod Settings in game) and everyone in the Orsinium region
-(region index 26) who uses the region's default bank also gets orc names. Off by default. NPCs with an explicit other bank
-(for example a Dark Elf NPCFR record) are not touched. If the setting does not appear, regenerate `modsettings.json` with
-Daggerfall Tools > Mod Settings in Unity (untested hand-written file).
+To give them orc names too, create an empty file `StreamingAssets/OrcNameBank_Orsinium.txt` (next to `StreamingAssets/Mods`) and restart the game.
+Everyone in the Orsinium region (index 26) who uses the region's default bank then gets orc names. Off by default.
+NPCs with an explicit other bank (for example a Dark Elf NPCFR record) are not touched.
+
+## Note
+Every NPCFR record with `"NameBank": 8` gets orc names, wherever it spawns. Use 8 only on orc records.

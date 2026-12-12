@@ -38,15 +38,8 @@ namespace OrcNameBank
             Debug.LogFormat("[OrcNameBank] Loaded {0} male, {1} female, {2} clan, {3} title entries.",
                 Male.Length, Female.Length, Clans.Length, Titles.Length);
 
-            try
-            {
-                if (mod.HasSettings)
-                    OrsiniumOrcs = mod.GetSettings().GetBool("Orsinium", "OrcNamesForOrsiniumCommoners");
-            }
-            catch (Exception ex)
-            {
-                Debug.LogWarning("[OrcNameBank] Could not read settings, option left off: " + ex.Message);
-            }
+            // Optional: an empty file StreamingAssets/OrcNameBank_Orsinium.txt turns the Orsinium option on.
+            OrsiniumOrcs = File.Exists(Path.Combine(Application.streamingAssetsPath, "OrcNameBank_Orsinium.txt"));
             Debug.Log("[OrcNameBank] Orsinium commoners option: " + OrsiniumOrcs);
 
             HarmonyLoader.ApplyPatches();

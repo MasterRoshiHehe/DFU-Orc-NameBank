@@ -12,7 +12,6 @@
         "Assets/Game/Mods/OrcNameBank/OrcMale.txt",
         "Assets/Game/Mods/OrcNameBank/OrcFemale.txt",
         "Assets/Game/Mods/OrcNameBank/OrcClans.txt",
-        "Assets/Game/Mods/OrcNameBank/OrcTitles.txt",
-        "Assets/Game/Mods/OrcNameBank/modsettings.json"
+        "Assets/Game/Mods/OrcNameBank/OrcTitles.txt"
     ]
 }
